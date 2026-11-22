@@ -4,70 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel del Docente - Capacitaciones CERTUS</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
     <link rel="stylesheet" href="./css/styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
-<body data-rol="docente">
+<body>
     <header>
         <h1>Panel de Capacitaciones - Docente</h1>
-        <div class="header-der">
-            <span id="saludo"></span>
-            <a href="index.html" onclick="localStorage.removeItem('usuario')">Cerrar Sesión</a>
-        </div>
+        <a href="index.html">Cerrar Sesión</a>
     </header>
-
-    <nav class="tabs">
-        <button class="tab-btn" data-tab="capacitaciones">Mis capacitaciones</button>
-        <button class="tab-btn" data-tab="constancias">Constancias</button>
-        <button class="tab-btn" data-tab="perfil">Mi perfil</button>
-    </nav>
-
     <main>
-        <section class="card tab-panel" id="tab-capacitaciones">
-            <h2>Mis Capacitaciones</h2>
-            <p>Consulta el avance de tus cursos y la vigencia de tu certificación.</p>
+        <section class="card">
+            <h2>Mis Capacitaciones Realizadas</h2>
+            <p>Consulta el avance de tus cursos y descarga tus constancias oficiales.</p>
             <table>
                 <thead>
                     <tr>
                         <th>Curso / Módulo</th>
                         <th>Estado</th>
-                        <th>Avance</th>
-                        <th>Certificación</th>
-                    </tr>
-                </thead>
-                <tbody id="tbodyCursos"></tbody>
-            </table>
-        </section>
-
-        <section class="card tab-panel" id="tab-constancias">
-            <h2>Mis Constancias</h2>
-            <p>Solo se emite la constancia de los cursos completados al 100 % y con certificación vigente.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Curso / Módulo</th>
-                        <th>Vigencia</th>
                         <th>Constancia</th>
                     </tr>
                 </thead>
-                <tbody id="tbodyConstancias"></tbody>
+                <tbody>
+                    <tr>
+                        <td>Metodologías Ágiles y Scrum</td>
+                        <td><span style="color: green; font-weight: bold;">Completado</span></td>
+                        <td><button onclick="descargarConstanciaDinamica('Metodologías Ágiles y Scrum')">Descargar PDF</button></td>
+                    </tr>
+                    <tr>
+                        <td>Herramientas Digitales para el Aula</td>
+                        <td><span style="color: orange; font-weight: bold;">En Progreso</span></td>
+                        <td><button disabled style="background-color: #ccc; cursor: not-allowed;">No disponible</button></td>
+                    </tr>
+                </tbody>
             </table>
-            <p id="notaConstancias" class="sin-resultados"></p>
-        </section>
-
-        <section class="card tab-panel" id="tab-perfil">
-            <h2>Mi perfil</h2>
-            <p>Correo institucional: <strong id="perfilCorreo"></strong></p>
-            <p>Rol: <strong id="perfilRol"></strong></p>
-            <p>Avance general: <strong id="perfilAvance"></strong></p>
         </section>
     </main>
-
-    <footer class="pie">Escuela de Educación Superior CERTUS · Portal de capacitaciones docentes</footer>
-
-    <script src="./js/panel.js"></script>
     <script src="./js/main.js"></script>
 </body>
 </html>
