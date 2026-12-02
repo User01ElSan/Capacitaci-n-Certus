@@ -103,6 +103,52 @@ button:disabled {
     color: var(--rojo);
 }
 
+/* ---------- Ojito de contraseña ---------- */
+.password-wrapper {
+    position: relative;
+    margin: 6px 0 10px; /* el margen del input pasa al contenedor */
+}
+
+.password-wrapper input {
+    margin: 0;
+    padding-right: 46px; /* espacio para el ojito */
+}
+
+/* Anula los estilos globales de "button" solo para el ojito */
+.password-wrapper .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--gris);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-wrapper .toggle-password:hover,
+.password-wrapper .toggle-password:focus-visible {
+    background: transparent;
+    color: var(--azul);
+}
+
+.password-wrapper .toggle-password:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 1px;
+}
+
+/* Por defecto se ve el ojo abierto; al activarse, el tachado */
+.toggle-password .icon-eye-off { display: none; }
+.toggle-password.activo .icon-eye { display: none; }
+.toggle-password.activo .icon-eye-off { display: block; }
+
 /* ---------- Tablas (dashboards) ---------- */
 table {
     width: 100%;
