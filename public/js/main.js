@@ -34,6 +34,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // ---------- Mostrar / ocultar contraseña (login) ----------
+    const btnTogglePassword = document.getElementById("togglePassword");
+
+    if (btnTogglePassword) {
+        const inputPassword = document.getElementById("password");
+
+        btnTogglePassword.addEventListener("click", () => {
+            const mostrar = inputPassword.type === "password";
+
+            inputPassword.type = mostrar ? "text" : "password";
+            btnTogglePassword.classList.toggle("activo", mostrar);
+            btnTogglePassword.setAttribute("aria-pressed", String(mostrar));
+            btnTogglePassword.setAttribute(
+                "aria-label",
+                mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+            );
+            inputPassword.focus();
+        });
+    }
+
     // ---------- Filtro de búsqueda por docente (panel del gestor) ----------
     const buscador = document.getElementById("buscarDocente");
     const tabla = document.getElementById("tablaDocentes");
