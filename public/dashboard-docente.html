@@ -6,17 +6,16 @@
     <title>Panel del Docente - Capacitaciones CERTUS</title>
     <link rel="stylesheet" href="./css/styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
-<body>
+<body data-rol="docente">
     <header>
         <h1>Panel de Capacitaciones - Docente</h1>
-        <a href="index.html">Cerrar Sesión</a>
+        <a href="index.html" id="btnCerrarSesion">Cerrar Sesión</a>
     </header>
     <main>
         <section class="card">
             <h2>Mis Capacitaciones Realizadas</h2>
-            <p>Consulta el avance de tus cursos y descarga tus constancias oficiales.</p>
+            <p id="resumenDocente">Consulta el avance de tus cursos y descarga tus constancias oficiales.</p>
             <table>
                 <thead>
                     <tr>
@@ -25,16 +24,9 @@
                         <th>Constancia</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="cuerpoCursosDocente">
                     <tr>
-                        <td>Metodologías Ágiles y Scrum</td>
-                        <td><span style="color: green; font-weight: bold;">Completado</span></td>
-                        <td><button onclick="descargarConstanciaDinamica('Metodologías Ágiles y Scrum')">Descargar PDF</button></td>
-                    </tr>
-                    <tr>
-                        <td>Herramientas Digitales para el Aula</td>
-                        <td><span style="color: orange; font-weight: bold;">En Progreso</span></td>
-                        <td><button disabled style="background-color: #ccc; cursor: not-allowed;">No disponible</button></td>
+                        <td colspan="3">Cargando tus capacitaciones...</td>
                     </tr>
                 </tbody>
             </table>
