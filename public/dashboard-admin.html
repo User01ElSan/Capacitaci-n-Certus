@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel del Gestor - Capacitaciones CERTUS</title>
     <link rel="stylesheet" href="./css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
-<body>
+<body data-rol="admin">
     <header>
         <h1>Panel de Control - Gestor / Administrador</h1>
-        <a href="index.html">Cerrar Sesión</a>
+        <a href="index.html" id="btnCerrarSesion">Cerrar Sesión</a>
     </header>
     <main>
         <section class="card">
             <h2>Seguimiento de Capacitaciones Docentes</h2>
-            <p>Visualiza el reporte general y supervisa el cumplimiento de todo el personal docente.</p>
+            <p>Visualiza el reporte general, registra los cursos aprobados y supervisa el cumplimiento de todo el personal docente.</p>
             <div style="margin: 20px 0;">
-                <button onclick="alert('Generando reporte general en Excel/PDF...')" style="width: auto; padding: 10px 20px;">Exportar Reportes Globales</button>
+                <button type="button" id="btnExportar" style="width: auto; padding: 10px 20px;">Exportar Reportes Globales</button>
             </div>
 
             <div class="filtro">
